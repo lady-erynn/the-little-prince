@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin:0; padding: 0; box-sizing: border-box
+        }
+
+        body {
+            background: #05070f;
+            font-family: 'Lobster Two', cursive;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #sky {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, #020408 0%, #0a1020 40%, #1a1a2e 70%, #2d1b0e 85%, #3d2210 100%);
+        
+        }
+
+        .star{
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--dur) ease-in-out infinite;
+            animation-delay: var(--delay);
+        
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.1; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.6); }
+        }
+
+    #moon {
+        position: absolute;
+        top: 6%;
+        right: 12%;
+        width: 70px;
+        height:70px;
+        background: #f5e6a0;
+        border-radius: 50%;
+        box-shadow: 0 0 40px 10px rgba(245,230,160,0.25), 0 0 80px 30px rgba(245,220,100,0.1);
+        animation: moonjoy 5s ease-in-out infinite;
+
+    }
+    @keyframes moonjoy {
+        0%, 100% {box-shadow: 0 0 40px 10px rgba(245,230,160,0.25), 0 0 80px 30px rgba(245,220,100,0.1);}
+        50% {box-shadow: 0 0 60px 20px rgba(245,230,160,0.35), 0 0 120px 50px rgba(245,220,100,0.15);}
+    }
+    #ground {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 37%; 
+        background: linear-gradient(to top, #1a1a2e, #0a1020);
+    }
+
+    #desert-bg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 67%;
+    background: url('des.png') no-repeat center bottom;
+    }
+    #birds {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .bird{
+        position: absolute;
+        animation: tobeflyyhigh var(--bdur) linear forwards;
+        opacity: 0.7;
+    }
+    @keyframes tobeflyyhigh {
+         0%   { transform: translateX(0) translateY(0); opacity: 0; }
+     5%   { opacity: 0.7; }
+     50%  { transform: translateX(var(--bx50)) translateY(var(--by50)); }
+     95%  { opacity: 0.7; }
+     100% { transform: translateX(var(--bx)) translateY(var(--by)); opacity: 0; }
+    }
+    @keyframes wingFlap {
+
+
+     0%, 100% { d: path("M0,0 Q-8,-6 -14,0 M0,0 Q8,-6 14,0"); }
+     50%       { d: path("M0,0 Q-8,2 -14,0 M0,0 Q8,2 14,0"); }
+   }
+
+   #fox{
+    position: absolute;
+    bottom: 18%;
+    left: 18%;
+    width: 160px;
+    animation: bobabob 1.2s ease-in-out infinite;
+   }
+
+   @keyframes bobabob {
+          0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    #cactus {
+        position: absolute;
+        bottom: 16%;
+        right: 18%;
+        width: 200px;
+      transform-origin: bottom center;}
+      
+    #snake {
+        position: absolute;
+        bottom: 14%;
+        left: 55%;
+        width: 110px;
+        animation: wigglewiggle 0.5s ease-in-out infinite;
+    
+    }
+
+    @keyframes wigglewiggle {
+      0%   { transform: scaleX(1)    skewY(-2deg); }
+      100% { transform: scaleX(0.95) skewY(2deg); }
+    }
+    #convoy {
+        position: absolute;
+        bottom: 25%;
+        display: flex;
+        align-items: center;
+        animation: fly 22s linear forwards;
+        animation-delay: 0.5s;
+        transform: translateX(110vw);
+    }
+        @keyframes fly {
+      0%   { transform: translateX(110vw); }
+      100% { transform: translateX(-150vw); }
+    }
+    .rope {
+      width: 36px;
+      height: 2px;
+      background: #c9a95a;
+      flex-shrink: 0;
+    }
+ 
+    .banner {
+      background: #f5e6c8;
+      border: 1.5px solid #c9a95a;
+      border-radius: 3px;
+      padding: 16px 44px 16px 28px;
+      position: relative;
+      flex-shrink: 0;
+      animation: flutter 0.2s ease-in-out infinite alternate;
+      transform-origin: left center;
+    }
+    @keyframes flutter {
+      0%   { transform: skewY(-1.2deg) scaleY(0.97); }
+      100% { transform: skewY(1.5deg)  scaleY(1.03); }
+    }
+    .banner::before {
+      content: '';
+      position: absolute;
+      right: -13px; top: 50%;
+      transform: translateY(-50%);
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      border-left: 12px solid #c9a95a;
+    }
+    .banner::after {
+      content: '';
+      position: absolute;
+      right: -11px; top: 50%;
+      transform: translateY(-50%);
+      border-top: 13px solid transparent;
+      border-bottom: 13px solid transparent;
+      border-left: 11px solid #f5e6c8;
+    }
+    .banner-text {
+      font-family: 'Lobster Two', cursive;
+      font-size: 1.3rem;
+      color: #3a2a0a;
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+    }
+    </style>
+    </head>
+
+    <body>
+        <div id="sky"></div>
+        <div id="moon"></div>
+        <img id="desert-bg" src="des.png" alt="Desert">
+          <svg id="birds" xmlns="http://www.w3.org/2000/svg"></svg>
+        <img id="fox" src="fox.png" alt="Fox">
+        <img id="cactus" src="cactus.png" alt="Cactus">
+        <img id="snake" src="snake.png" alt="Snake">
+    <div id="convoy">
+        <img id="plane" src="planee.png" style="width: 220px" alt="Plane">
+        <div class="rope"></div>
+     <div class="banner">The Little Prince</div>
+    </div>
+
+
+    <script>
+        //twinkle twinkle little star, pls dont make me write 1000 lines of js for this
+        const sky = document.getElementById('sky');
+        for(let i=0; i<200; i++){
+            const s = document.createElement('div');
+            s.className = 'star';
+            const size = Math.random() * 2.5 + 0.5;
+            s.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random()*100}%; top:${Math.random()*58}%;
+        --dur:${(Math.random()*3+1.5).toFixed(2)}s;
+        --delay:${(Math.random()*5).toFixed(2)}s;
+      `;
+            sky.appendChild(s);
+        }
+
+    //why is this so hard TvT
+
+    const birdsSVG = document.getElementById('birds');
+    const birdConfigs = [
+          { sx: 1.1,  sy: 0.12, ex: -0.15, ey: 0.09,  size: 16, delay: 2,  dur: 18 },
+      { sx: 1.05, sy: 0.19, ex: -0.15, ey: 0.23,  size: 12, delay: 6,  dur: 22 },
+      { sx: 1.08, sy: 0.08, ex: -0.15, ey: 0.15,  size: 10, delay: 11, dur: 20 },
+      { sx: 1.06, sy: 0.25, ex: -0.15, ey: 0.20,  size: 9,  delay: 16, dur: 24 },
+    ];
+
+    const vw = window.innerWidth, vh = window.innerHeight;
+    birdConfigs.forEach((b, idx) => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        const s = b.size;
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d', `M0,0 Q${-s},${-s*0.5} ${-s*1.6},0 M0,0 Q${s},${-s*0.5} ${s*1.6},0`);
+      path.setAttribute('stroke', '#c8b89a');
+      path.setAttribute('stroke-width', '1.8');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke-linecap', 'round');
+      g.appendChild(path);
+      birdsSVG.appendChild(g);
+
+      const style = document.createElement('style');
+      const sx = b.sx * vw, sy = b.sy * vh;
+      const ex = b.ex * vw, ey = b.ey * vh;
+      style.textContent = `
+      @keyframes flyy${idx} {
+      0% { transform: translate(${sx}px, ${sy}px); opacity: 0; }
+      5% {opacity: 0.75;}
+      50% { transform: translate(${(sx+ex)/2}px, ${Math.min(sy,ey)-30}px); }
+      95% { opacity: 0.75; }
+      100% { transform: translate(${ex}px, ${ey}px); opacity: 0; }
+
+      }`;
+      document.head.appendChild(style);
+      g.style.cssText = `animation: flyy${idx} ${b.dur}s linear ${b.delay}s infinite;`
+
+    });
+
+    </script>
+    </body>
+    <!--i hope you got some of those references heh (pls or i will cry)-->
